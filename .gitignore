@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+clinic.db
+uploads/
+
+.venv/
+.streamlit/secrets.toml
+clinic.db
+uploads/
