@@ -120,8 +120,8 @@ def main():
 
     db.init()
     try:
-        if "ADMIN_PASSWORD" in st.secrets and not db.run("SELECT 1 FROM users WHERE username='admin'"):
-            db.create_user("admin", st.secrets["ADMIN_PASSWORD"], "Admin", "", "admin")
+        if "ADMIN_PASSWORD" in st.secrets:
+            db.reset_admin_password(st.secrets["ADMIN_PASSWORD"])
     except FileNotFoundError:
         pass  # no secrets file on your laptop    
 
