@@ -126,20 +126,20 @@ def main():
         pass  # no secrets file on your laptop    
 
     # Separate, hidden admin login route
-if st.query_params.get("page") == "admin":
-    st.title("Administrator Login")
+    if st.query_params.get("page") == "admin":
+        st.title("Administrator Login")
+
+        user = st.session_state.get("user")
+
+        if user and user.get("role") == "admin":
+            portal.admin_page()
+        else:
+            portal.sign_in_form("admin_login", ["admin"])
+
+        st.stop()
 
     user = st.session_state.get("user")
-
-    if user and user.get("role") == "admin":
-        portal.admin_page()
-    else:
-        portal.sign_in_form("admin_login", ["admin"])
-
-    st.stop()
-
-user = st.session_state.get("user")
-role = user["role"] if user else None
+    role = user["role"] if user else None
 
     pages = [st.Page(home_page, title="Home / Skin screening", default=True),
              st.Page(portal.doctors_page, title="Nearby doctors", url_path="doctors"),
