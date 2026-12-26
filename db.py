@@ -62,3 +62,16 @@ def save_image(data):
     img = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
     img.save(os.path.join(UPLOADS, name), quality=92)
     return name
+def reset_admin_password(password):
+    rows = run("SELECT * FROM users WHERE username='admin'")
+
+    if rows:
+        salt = os.urandom(16)
+        password_hash = _hash(password, salt)
+
+        run(
+            "UPDATE users SET salt=?, hash=?, role='admin' WHERE username='admin'",
+            (salt, password_hash)
+        )
+    else:
+        create_user("admin", password, "Admin", "", "admin")
